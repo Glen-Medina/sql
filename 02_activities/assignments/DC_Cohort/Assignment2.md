@@ -48,17 +48,51 @@ There are several tools online you can use, I'd recommend [Draw.io](https://www.
 
 **HINT:** You do not need to create any data for this prompt. This is a conceptual model only. 
 
+[Bookstore Logical Data Model](images/bookstore_logical_data_model.jpg)
+
 #### Prompt 2
 We want to create employee shifts, splitting up the day into morning and evening. Add this to the ERD.
+
+[Bookstore Logical Data Model with Employee Shifts](images/bookstore_logical_data_model_shifts.drawio.png)
 
 #### Prompt 3
 The store wants to keep customer addresses. Propose two architectures for the CUSTOMER_ADDRESS table, one that will retain changes, and another that will overwrite. Which is type 1, which is type 2? 
 
 **HINT:** search type 1 vs type 2 slowly changing dimensions. 
 
-```
-Your answer...
-```
+Architecture 1: Slowly Changing Dimension Type 1 (Overwrite)
+
+The CUSTOMER_ADDRESS table would contain the following attributes:
+
+- customer_id (Primary Key and Foreign Key)
+- street_address
+- city
+- province
+- postal_code
+- country
+
+This architecture would maintain only one address record per customer. When a customer changes their address, the existing record would be updated with the new address information. Previous address information would not be retained.
+
+This approach is suitable when the bookstore only needs to know the customer's current address.
+
+Architecture 2: Slowly Changing Dimension Type 2 (Retain History)
+
+The CUSTOMER_ADDRESS table would contain the following attributes:
+
+- address_id (Primary Key)
+- customer_id (Foreign Key)
+- street_address
+- city
+- province
+- postal_code
+- country
+- effective_start_date
+- effective_end_date
+- is_current
+
+This architecture would allow multiple address records per customer over time. When a customer changes their address, the existing record would be updated with an effective end date and marked as no longer current. A new record would be inserted with a unique address_id, an effective start date, a NULL effective end date and an is_current value of True.
+
+This approach allows the bookstore to retain historical customer addresses and determine which address was valid at a particular point in time.
 
 ***
 
@@ -193,5 +227,12 @@ Consider, for example, concepts of labour, bias, LLM proliferation, moderating c
 
 
 ```
-Your thoughts...
+The article "Neural nets are just people all the way down" explores the ethical issues surrounding how neural networks are trained and used, revealing the hidden truth that these complex, sophisticated algorithms are in fact the result of arduous and often poorly compensated human labour.
+
+The author draws a comparison between the garment industry and machine learning. Both the making of clothes and the development of machine learning algorithms rely heavily on work done by hand. Human hands. And both end up benefiting a few at the expense of the many who contributed their labour to the making of the product.
+
+There is often a perception that technology is inherently neutral and objective. However, the training data behind machine learning algorithms is the product of a vast number of human judgement calls, codified and then replicated at scale by the machine. Humans inevitably bring their own cultural assumptions, personal interpretations and prejudices into the classification of data used to train neural networks. This means that technology can reproduce and amplify existing social inequalities rather than eliminate them.
+
+This is why technology companies should be held accountable for the quality, integrity and ethical sourcing of their training data. They should also be responsible for fairly compensating the people whose labour makes their products possible. This is even more critical today, given the proliferation of LLMs and similar technologies. As tech companies rush to win the "AI race", ethical considerations surrounding people's right to privacy and the environmental impact of our growing overconsumption of AI are often overlooked. All in the name of innovation.
+
 ```
